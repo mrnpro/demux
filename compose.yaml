@@ -1,0 +1,15 @@
+# Build and run from the source folder:   docker compose up -d
+# Then open http://localhost:5273
+services:
+  demux:
+    build: .
+    image: demux:latest
+    ports:
+      # Only this computer can reach it. Use "5273:5273" to share it on your network.
+      - "127.0.0.1:5273:5273"
+    volumes:
+      - demux-data:/data
+    restart: unless-stopped
+
+volumes:
+  demux-data:

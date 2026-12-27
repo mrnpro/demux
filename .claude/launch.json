@@ -1,0 +1,23 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "demux",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev"
+			],
+			"port": 5273
+		},
+		{
+			"name": "demux-lan",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev:lan"
+			],
+			"port": 5273
+		}
+	]
+}

@@ -1,0 +1,13 @@
+# Never ship local results (your own videos) or machine-specific folders.
+assets
+demux-docker
+node_modules
+build
+.svelte-kit
+.claude
+.git
+.DS_Store
+*.log
+Dockerfile
+.dockerignore
+compose.yaml

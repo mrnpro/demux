@@ -1,0 +1,115 @@
+:root {
+	color-scheme: dark;
+
+	--bg: #09090c;
+	--panel: #121217;
+	--panel-2: #191920;
+	--line: #25252e;
+	--line-2: #353542;
+	--text: #f3f2ee;
+	--muted: #a09fad;
+	--faint: #6d6c7a;
+
+	/* The two tracks. Violet is always picture, lime is always sound. */
+	--video: #9d8cff;
+	--video-dim: rgba(157, 140, 255, 0.13);
+	--audio: #c9f24d;
+	--audio-dim: rgba(201, 242, 77, 0.11);
+	/* Coral marks whatever is being cut out. */
+	--cut: #ff8a6b;
+	--cut-dim: rgba(255, 138, 107, 0.08);
+	--danger: #ff8080;
+
+	--radius: 20px;
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--font: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	color: var(--text);
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	background:
+		radial-gradient(900px 520px at 10% -12%, rgba(157, 140, 255, 0.17), transparent 62%),
+		radial-gradient(820px 520px at 104% 108%, rgba(201, 242, 77, 0.09), transparent 62%),
+		var(--bg);
+	background-attachment: fixed;
+}
+
+/* Faint editing-timeline grid behind everything. */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+	background-size: 56px 56px;
+	mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 78%);
+}
+
+h1,
+h2,
+p {
+	margin: 0;
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+code,
+.mono {
+	font-family: var(--mono);
+	font-feature-settings: 'zero' 1;
+}
+
+:focus-visible {
+	outline: 2px solid var(--text);
+	outline-offset: 3px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+}
